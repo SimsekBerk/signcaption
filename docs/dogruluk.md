@@ -29,4 +29,4 @@ Kelime hatası düşük olsa da anlam değişebilir. Gürültülü denemede “i
 
 ## Eksik olanlar
 
-Gerçek konuşmacılar, bölgesel aksanlar, birden çok konuşmacı, gerçek ortam gürültüsü ve sağır ya da işitme engelli kullanıcılarla deneme.
+Gerçek konuşmacılar, bölgesel aksanlar, birden çok konuşmacı, gerçek ortam gürültüsü ve işitme engelli kullanıcılarla deneme.

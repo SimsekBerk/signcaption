@@ -31,7 +31,7 @@ flowchart LR
 
 **Oturum 4 dakikadan sonra yenilenir.** Chrome yaklaşık 5. dakikada (ölçülen: 301. saniye) `network` hatasıyla oturumu kapatır. Uzantı daha önce, iki cümle arasında yeni oturum açar.
 
-**Eksikler gizlenmez.** Sağır bir kullanıcı bir şeyin kaçtığını duyamaz. Bağlantı koptuğunda metne görünür bir işaret eklenir.
+**Eksikler gizlenmez.** İşitme engelli bir kullanıcı bir şeyin kaçtığını duyamaz. Bağlantı koptuğunda metne görünür bir işaret eklenir.
 
 **Ekran okuyucu yalnızca biten cümleleri okur.** Taslak metin saniyede birkaç kez değiştiği için ekran okuyuculardan gizlidir.
 

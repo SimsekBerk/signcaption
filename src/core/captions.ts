@@ -51,7 +51,7 @@ export function applyResult(s: CaptionState, r: AsrResult): CaptionState {
 
 /**
  * Connection lost. Text already on screen is kept, and the hole is shown:
- * a deaf reader cannot hear that something was missed, so we must say it.
+ * a reader with hearing loss cannot hear that something was missed, so we must say it.
  */
 export function markGap(s: CaptionState): CaptionState {
   const kept = s.interim.trim()

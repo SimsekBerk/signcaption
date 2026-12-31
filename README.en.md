@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">Türkçe</a> · <strong>English</strong></p>
 
-SignCaption is a free Chrome extension that turns speech into large, readable live captions. It is designed with deaf and hard-of-hearing people in mind. There is no account, API key or time limit. The interface is in Turkish; it recognises Turkish, English and German speech.
+SignCaption is a free Chrome extension that turns speech into large, readable live captions. It is designed for people with hearing loss. There is no account, API key or time limit. The interface is in Turkish; it recognises Turkish, English and German speech.
 
 ## Features
 
@@ -32,7 +32,7 @@ Recognition uses Chrome's built-in speech recognition, and **Chrome sends the au
 - Captions can be wrong. Do not rely on them alone in medical, legal or emergency situations.
 - It needs internet, and gives no punctuation or speaker names.
 - It cannot capture desktop apps directly, and it does not recognise or produce sign language.
-- Accuracy has been measured only with a synthetic voice ([method and results, in Turkish](docs/dogruluk.md)). It has not yet been tested with deaf or hard-of-hearing users.
+- Accuracy has been measured only with a synthetic voice ([method and results, in Turkish](docs/dogruluk.md)). It has not yet been tested with users with hearing loss.
 
 ## Develop
 

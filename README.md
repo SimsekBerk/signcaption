@@ -8,7 +8,7 @@
 
 <p align="center"><strong>Türkçe</strong> · <a href="README.en.md">English</a></p>
 
-SignCaption, konuşmaları anında büyük ve okunaklı yazıya çeviren ücretsiz bir Chrome uzantısıdır. Sağır ve işitme engelli kişiler düşünülerek tasarlandı. Hesap, API anahtarı ve süre sınırı yoktur.
+SignCaption, konuşmaları anında büyük ve okunaklı yazıya çeviren ücretsiz bir Chrome uzantısıdır. İşitme engelli kişiler düşünülerek tasarlandı. Hesap, API anahtarı ve süre sınırı yoktur.
 
 **[Kurulum](#kurulum)** · **[Kullanım](#kullanım)** · **[Gizlilik](#gizlilik)** · **[Sınırlar](#sınırlar)** · **[Sorun giderme](#sorun-giderme)** · **[Geliştirme](#geliştirme)**
 
@@ -82,7 +82,7 @@ Tam metin uzantının içindedir: [gizlilik politikası](extension/privacy.html)
 | Ders anlatımı, temiz ses | %7,3 |
 | Ders anlatımı, çok gürültülü (5 dB) | %22,0 |
 
-Yöntem ve bütün sonuçlar: [docs/dogruluk.md](docs/dogruluk.md). Uzantı sağır ve işitme engelli kullanıcılarla henüz denenmedi. Deneyimlerinizi [Issues](../../issues) sayfasında paylaşırsanız çok yardımcı olur.
+Yöntem ve bütün sonuçlar: [docs/dogruluk.md](docs/dogruluk.md). Uzantı işitme engelli kullanıcılarla henüz denenmedi. Deneyimlerinizi [Issues](../../issues) sayfasında paylaşırsanız çok yardımcı olur.
 
 ## Sorun giderme
 
@@ -114,7 +114,7 @@ npm run build
 | `npm run long` | 6 dakikalık kesintisiz oturum |
 | `npm run package` | Dağıtım ZIP'i |
 
-`e2e`, `accuracy` ve `long` komutları macOS, Chrome ve internet ister. Nasıl çalıştığı: [docs/mimari.md](docs/mimari.md). Katkı için: [CONTRIBUTING.md](CONTRIBUTING.md).
+`e2e`, `accuracy` ve `long` komutları macOS, Chrome ve internet ister. Nasıl çalıştığı: [docs/mimari.md](docs/mimari.md).
 
 ## Lisans
 

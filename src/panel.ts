@@ -97,7 +97,7 @@ function meter(level: number): void {
 setInterval(() => {
   if (capture) meter(capture.level());
 }, 100);
-// A deaf user cannot hear that the wrong microphone is selected, so say it.
+// A user with hearing loss cannot hear that the wrong microphone is selected, so say it.
 setInterval(() => {
   if (session?.status === "listening")
     $("status").textContent =
