@@ -1,0 +1,13 @@
+name: Kullanım deneyimi veya öneri
+description: Altyazılar işinize yaradı mı, neyi kaçırdınız, ne eklenmeli?
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Issues herkese açıktır. Sağlık bilgisi veya kişisel bilgi yazmanız gerekmez.
+  - type: textarea
+    id: deneyim
+    attributes:
+      label: Deneyiminiz veya öneriniz
+    validations:
+      required: true

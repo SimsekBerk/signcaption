@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>SignCaption canlı altyazı</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="panel">
+    <header>
+      <p id="status" role="status">Kapalı</p>
+      <div id="meter" aria-hidden="true"><i></i></div>
+      <div class="row">
+        <button id="toggle" class="primary">Başlat</button><button id="pause" disabled>Duraklat</button>
+        <button id="window">Ayrı pencere</button>
+      </div>
+    </header>
+    <section id="consent" hidden>
+      <h2>Sesiniz nereye gidiyor?</h2>
+      <p>
+        Altyazı için ses, Chrome'un konuşma tanıma özelliğiyle Google'a gönderilir. SignCaption'ın kendi
+        sunucusu yoktur, sesi ve metni saklamaz. Google'ın sesi nasıl işlediğini biz denetleyemeyiz. Metin
+        yalnızca bu pencerede durur.
+      </p>
+      <p>Yanınızdaki kişilere altyazı kullandığınızı söyleyin.</p>
+      <p><a href="privacy.html" target="_blank">Gizlilik politikası</a></p>
+      <button id="agree" class="primary">Kabul ediyorum, başlat</button> <button id="decline">Vazgeç</button>
+    </section>
+    <!-- Only finished lines are announced. Interim text changes several times a second and would flood a screen reader or braille display. -->
+    <main id="scroll" tabindex="0" aria-label="Altyazılar">
+      <div id="lines" role="log" aria-live="polite"></div>
+      <p id="interim" aria-hidden="true"></p>
+    </main>
+    <button id="latest" hidden>En yeni altyazıya dön</button>
+    <footer>
+      <div class="row">
+        <button id="smaller" aria-label="Yazıyı küçült">A−</button
+        ><button id="larger" aria-label="Yazıyı büyüt">A+</button>
+        <label>Yazı <input type="color" id="fg" /></label><label>Zemin <input type="color" id="bg" /></label>
+      </div>
+      <p id="contrast" role="status"></p>
+      <div class="row">
+        <button id="copy">Kopyala</button><button id="save">TXT indir</button><button id="clear">Sil</button>
+      </div>
+    </footer>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

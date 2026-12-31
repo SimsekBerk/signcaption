@@ -1,0 +1,136 @@
+:root {
+  --fg: #fff;
+  --bg: #111;
+  --size: 32px;
+  --lh: 1.45;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #1b1b1b;
+  color: #fff;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+button,
+select,
+input {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #8a8a8a;
+  background: #2b2b2b;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+}
+button.primary {
+  background: #ffd84d;
+  color: #111;
+  border-color: #ffd84d;
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid #6cb6ff;
+  outline-offset: 2px;
+}
+.popup {
+  width: 320px;
+}
+.popup main {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.page main {
+  max-width: 36rem;
+  margin: 10vh auto;
+  padding: 16px;
+}
+.panel {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.panel header,
+.panel footer,
+#consent {
+  padding: 12px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+p {
+  margin: 0.4rem 0;
+}
+input[type="color"] {
+  width: 44px;
+  padding: 4px;
+}
+#meter {
+  height: 8px;
+  margin: 8px 0 12px;
+  background: #444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #6ee787;
+}
+#scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--size);
+  line-height: var(--lh);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+#lines p {
+  margin: 0 0 0.5em;
+}
+#lines .gap {
+  font-size: 0.6em;
+  border-left: 4px solid currentColor;
+  padding-left: 0.6em;
+}
+#interim {
+  opacity: 0.85;
+}
+a {
+  color: #8cc8ff;
+}
+.popup label {
+  display: grid;
+  gap: 4px;
+}
+.popup select {
+  width: 100%;
+}
+.panel footer .row + p + .row,
+.panel footer .row + .row {
+  margin-top: 8px;
+}
+.panel footer label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

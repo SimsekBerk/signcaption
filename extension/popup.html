@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>SignCaption</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup">
+    <main>
+      <h1>SignCaption</h1>
+      <p id="status" role="status">Kapalı</p>
+      <label
+        >Konuşulan dil
+        <select id="language">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select></label
+      >
+      <label
+        >Ses kaynağı
+        <select id="source">
+          <option value="mic">Mikrofon (yanımdakiler)</option>
+          <option value="tab">Bu sekmenin sesi (toplantı, video)</option>
+        </select></label
+      >
+      <button id="toggle" class="primary">Altyazıyı başlat</button>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

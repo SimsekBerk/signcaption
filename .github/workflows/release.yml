@@ -1,0 +1,23 @@
+# Publishes the ZIP for the version in extension/manifest.json. Start it by hand from the Actions tab.
+name: Sürüm yayınla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run package
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./dist/manifest.json').version")
+          gh release create "v$version" "signcaption-$version.zip" --target "$GITHUB_SHA" --title "SignCaption $version" --notes "Kurulum adımları README dosyasında. Değişiklikler: CHANGELOG.md"

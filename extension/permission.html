@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mikrofon izni</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="page">
+    <main>
+      <h1>Mikrofon izni gerekiyor</h1>
+      <p>
+        Altyazı oluşturmak için Chrome sizden mikrofon izni isteyecek. Yalnızca siz “Başlat” dediğinizde
+        dinleriz.
+      </p>
+      <button id="ask" class="primary">Mikrofona izin ver</button>
+      <p id="msg" role="status"></p>
+    </main>
+    <script type="module" src="permission.js"></script>
+  </body>
+</html>

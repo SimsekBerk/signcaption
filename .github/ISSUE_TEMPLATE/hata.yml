@@ -1,0 +1,25 @@
+name: Hata bildirimi
+description: Çalışmayan bir şeyi bildirin
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues herkese açıktır. Gerçek konuşma metni veya kişisel bilgi yazmayın.
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu, ne bekliyordunuz?
+    validations:
+      required: true
+  - type: dropdown
+    id: kaynak
+    attributes:
+      label: Ses kaynağı
+      options: [Mikrofon, Sekme sesi, Bilmiyorum]
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Chrome sürümü ve işletim sistemi
+      placeholder: Chrome 159, Windows 11
