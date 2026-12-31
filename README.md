@@ -10,6 +10,24 @@
 
 SignCaption, konuşmaları anında büyük ve okunaklı yazıya çeviren ücretsiz bir Chrome uzantısıdır. İşitme engelli kişiler düşünülerek tasarlandı. Hesap, API anahtarı ve süre sınırı yoktur.
 
+https://github.com/user-attachments/assets/134f58c7-f26e-42b9-86bc-ab199d01dd02
+
+<p align="center">Tanıtım videosu: 76 saniye, sessiz, her şey yazıyla anlatılıyor.</p>
+
+<details>
+<summary>Videonun yazılı anlatımı</summary>
+
+1. Yanınızda birileri konuşuyor. Ne söylediklerini okumak ister misiniz?
+2. SignCaption konuşmayı yazıya çevirir. Onlar konuşur, siz okursunuz.
+3. Canlı gösterim: “Merhaba hoş geldiniz”, “Toplantı saat 3'te başlayacak”, “Sunumu ben yapacağım” cümleleri altyazı panelinde belirir. Bu, bilgisayar sesiyle yapılan gerçek bir denemedir.
+4. Yazıyı büyütün, rengini siz seçin.
+5. Yanınızdaki kişiyi, tarayıcıdaki toplantıyı ve videoyu yazar.
+6. Simgeye tıklayın, “Altyazıyı başlat” düğmesine basın, okuyun. İlk kullanımda onay ve mikrofon izni istenir.
+7. Ses, yazıya çevrilmek için Google'a gönderilir. Yazıda hata olabilir. Sağlık ve acil durumda yalnız buna güvenmeyin.
+8. Ücretsizdir, hesap gerekmez. Bilgisayarda, Chrome ile çalışır.
+
+</details>
+
 **[Kurulum](#kurulum)** · **[Kullanım](#kullanım)** · **[Gizlilik](#gizlilik)** · **[Sınırlar](#sınırlar)** · **[Sorun giderme](#sorun-giderme)** · **[Geliştirme](#geliştirme)**
 
 ![Altyazı paneli dört Türkçe cümleyi gösteriyor](docs/gorseller/1-canli-altyazi.png)
