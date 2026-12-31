@@ -35,8 +35,17 @@ let session: CaptionSession | null = null,
   floating: Window | null = null;
 const active = () => !!session && !["idle", "error"].includes(session.status);
 
+let starting = false; // opening the sound takes a moment; a second start meanwhile would leave a microphone open
 async function start(tabStreamId?: string): Promise<void> {
-  if (active() || $("consent").hidden === false) return;
+  if (starting || active() || $("consent").hidden === false) return;
+  starting = true;
+  try {
+    await open(tabStreamId);
+  } finally {
+    starting = false;
+  }
+}
+async function open(tabStreamId?: string): Promise<void> {
   settings = await loadSettings();
   if (!settings.googleConsent) {
     waitingTab = tabStreamId;
@@ -72,6 +81,7 @@ async function start(tabStreamId?: string): Promise<void> {
   const previous = session?.state;
   session = new CaptionSession(new ChromeProvider(capture.track), settings.language, render);
   if (previous) session.state = { ...previous, interim: "", open: false };
+  starting = false; // from here the session itself knows that it is active
   await session.start();
 }
 let waitingTab: string | undefined;

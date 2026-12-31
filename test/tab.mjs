@@ -36,7 +36,10 @@ setTimeout(() => {
   process.exit(1);
 }, 50000).unref();
 // tabCapture is optional in the manifest and cannot be granted by a script, so `npm run e2e:tab` builds with it as a normal permission.
-const c = await launch(d, null, "panel.html", [`--allowlisted-extension-id=${id}`]);
+const c = await launch(d, null, "panel.html", [
+  `--allowlisted-extension-id=${id}`,
+  "--autoplay-policy=no-user-gesture-required", // the talking page must play without a click
+]);
 try {
   await c.until(`document.getElementById('toggle')?.onclick != null`);
   await c.cdp("Target.createTarget", { url: `http://localhost:${web.address().port}/` });

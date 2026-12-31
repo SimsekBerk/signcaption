@@ -49,7 +49,6 @@ export async function launch(dir, wav, page = "panel.html", args = []) {
           ]
         : ["--deny-permission-prompts"]),
       "--disable-features=AudioServiceSandbox",
-      "--autoplay-policy=no-user-gesture-required",
       ...args,
       "about:blank",
     ],

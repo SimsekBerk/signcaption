@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 1.1.1
+
+- “Başlat” düğmesine hızlıca iki kez basmak iki mikrofon açıyor, biri durdurduktan sonra da açık kalabiliyordu.
+
 ## 1.1.0
 
 ### Yeni
