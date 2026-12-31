@@ -156,3 +156,22 @@ test("a session is renewed between phrases before Chrome's five-minute cut", asy
   assert.equal(s.status, "listening");
   await s.end();
 });
+test("stopping keeps words Chrome had not finished", async () => {
+  const e = engine(),
+    s = new CaptionSession(e.provider, "tr", () => {});
+  await s.start();
+  e.recs[0]!.onresult!({ results: [phrase("yarım kalan", false)] });
+  await s.end();
+  assert.equal(toText(s.state), "yarım kalan");
+  assert.equal(s.state.interim, "");
+});
+test("Chrome never starting is reported instead of waiting forever", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const p = new ChromeProvider(
+    {} as MediaStreamTrack,
+    () => ({ start() {}, stop() {}, abort() {} }) as unknown as Recognition,
+  );
+  const opened = p.open("tr", { onResult() {}, onClosed() {} });
+  t.mock.timers.tick(10_001);
+  await assert.rejects(opened, { code: "network" });
+});

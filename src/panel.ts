@@ -2,9 +2,15 @@ import { ChromeProvider } from "./asr/chrome.ts";
 import { captureMicrophone, captureTab, type Capture } from "./audio.ts";
 import { toText } from "./core/captions.ts";
 import { CaptionSession, type Status } from "./core/session.ts";
-import { contrast, loadSettings, saveSettings, type Settings } from "./core/settings.ts";
+import { contrast, loadSettings, saveSettings, type Settings, type StartRequest } from "./core/settings.ts";
 
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+// Looked up once: the captions may later move to another window, where getElementById would not find them.
+const elements = new Map([...document.querySelectorAll<HTMLElement>("[id]")].map((e) => [e.id, e]));
+const $ = <T extends HTMLElement>(id: string) => elements.get(id) as T;
+/** Writes only real changes, so screen readers do not repeat the same words. */
+const setText = (e: Element, text: string): void => {
+  if (e.textContent !== text) e.textContent = text;
+};
 const LABEL: Record<Status, string> = {
   idle: "Kapalı",
   connecting: "Bağlanıyor…",
@@ -19,12 +25,14 @@ const ERROR: Record<string, string> = {
   blocked: "Konuşma tanıma bu Chrome'da engellenmiş.",
   provider: "Konuşma tanımada bir sorun var. Yeniden başlatın.",
 };
+const VISIBLE_LINES = 1000; // older lines leave the screen but stay in the copy and the download
 let settings: Settings = await loadSettings();
 let session: CaptionSession | null = null,
   capture: Capture | null = null,
   message = "",
   follow = true,
-  lastSound = 0;
+  lastSound = 0,
+  floating: Window | null = null;
 const active = () => !!session && !["idle", "error"].includes(session.status);
 
 async function start(tabStreamId?: string): Promise<void> {
@@ -79,12 +87,13 @@ async function stop(): Promise<void> {
   await ended;
   render();
 }
+async function resume(): Promise<void> {
+  if (session?.status !== "paused") return;
+  session.status = "idle";
+  await start();
+}
 async function togglePause(): Promise<void> {
-  if (session?.status === "paused") {
-    session.status = "idle";
-    await start();
-    return;
-  }
+  if (session?.status === "paused") return resume();
   const ended = session?.end("paused");
   // A tab can only be captured again by clicking the icon on it, so keep that capture; nothing is sent while paused.
   if (settings.source === "mic") release();
@@ -98,44 +107,55 @@ setInterval(() => {
   if (capture) meter(capture.level());
 }, 100);
 // A user with hearing loss cannot hear that the wrong microphone is selected, so say it.
-setInterval(() => {
-  if (session?.status === "listening")
-    $("status").textContent =
-      Date.now() - lastSound > 8000 ? "● Dinliyor, ama ses algılanmıyor" : LABEL.listening;
-}, 1000);
+function showStatus(): void {
+  const st = session?.status ?? "idle",
+    silent = st === "listening" && Date.now() - lastSound > 8000;
+  const text = silent
+    ? "● Dinliyor, ama ses algılanmıyor"
+    : message || (session?.error ? ERROR[session.error.code]! : LABEL[st]);
+  setText($("status"), text);
+  const copy = floating?.document.getElementById("floating-status");
+  if (copy) setText(copy, text);
+}
+setInterval(showStatus, 1000);
 
 function render(): void {
   const st = session?.status ?? "idle",
     s = session?.state;
   if (st === "error" && capture) release();
-  $("status").textContent = message || (session?.error ? ERROR[session.error.code]! : LABEL[st]);
-  $("toggle").textContent = active() ? "Durdur" : "Başlat";
+  showStatus();
+  setText($("toggle"), active() ? "Durdur" : "Başlat");
   $<HTMLButtonElement>("pause").disabled = !active();
-  $("pause").textContent = st === "paused" ? "Sürdür" : "Duraklat";
+  setText($("pause"), st === "paused" ? "Sürdür" : "Duraklat");
+  const empty = !s?.lines.length && !s?.interim;
+  for (const id of ["copy", "save", "clear"]) $<HTMLButtonElement>(id).disabled = empty;
   const box = $("lines"),
-    lines = s?.lines ?? [];
+    lines = (s?.lines ?? []).slice(-VISIBLE_LINES),
+    wanted = new Set(lines.map((l) => String(l.id))),
+    shown = new Map([...box.children].map((p) => [(p as HTMLElement).dataset["id"]!, p as HTMLElement]));
   // Touch only what changed, so screen readers are not re-read the whole log.
-  for (const p of [...box.children])
-    if (!lines.some((l) => String(l.id) === (p as HTMLElement).dataset["id"])) p.remove();
-  for (const l of lines.slice(-400)) {
-    let p = box.querySelector<HTMLElement>(`[data-id="${l.id}"]`);
+  for (const [id, p] of shown) if (!wanted.has(id)) p.remove();
+  for (const l of lines) {
+    let p = shown.get(String(l.id));
     if (!p) {
       p = document.createElement("p");
       p.dataset["id"] = String(l.id);
       if (l.kind === "gap") p.className = "gap";
+      else p.lang = settings.language;
       box.append(p);
     }
-    const text = (l.speaker ? `${l.speaker}: ` : "") + l.text;
-    if (p.textContent !== text) p.textContent = text; // textContent, never innerHTML: transcripts are untrusted
+    setText(p, (l.speaker ? `${l.speaker}: ` : "") + l.text); // textContent, never innerHTML: transcripts are untrusted
   }
-  $("interim").textContent = s?.interim ?? "";
+  setText($("interim"), s?.interim ?? "");
   if (follow) $("scroll").scrollTop = $("scroll").scrollHeight;
 }
 function applyLook(): void {
-  const r = document.documentElement.style;
-  r.setProperty("--fg", settings.textColor);
-  r.setProperty("--bg", settings.backgroundColor);
-  r.setProperty("--size", `${settings.fontSize}px`);
+  for (const d of [document, floating?.document]) {
+    const r = d?.documentElement.style;
+    r?.setProperty("--fg", settings.textColor);
+    r?.setProperty("--bg", settings.backgroundColor);
+    r?.setProperty("--size", `${settings.fontSize}px`);
+  }
   $<HTMLInputElement>("fg").value = settings.textColor;
   $<HTMLInputElement>("bg").value = settings.backgroundColor;
   const c = contrast(settings.textColor, settings.backgroundColor);
@@ -156,25 +176,63 @@ $("agree").onclick = async () => {
   waitingTab = undefined;
 };
 $("decline").onclick = () => {
+  waitingTab = undefined;
   $("consent").hidden = true;
 };
 $("smaller").onclick = () => void change({ fontSize: Math.max(16, settings.fontSize - 4) });
 $("larger").onclick = () => void change({ fontSize: Math.min(96, settings.fontSize + 4) });
 $("fg").onchange = (e) => void change({ textColor: (e.target as HTMLInputElement).value });
 $("bg").onchange = (e) => void change({ backgroundColor: (e.target as HTMLInputElement).value });
-$("copy").onclick = () => void navigator.clipboard.writeText(session ? toText(session.state) : "");
+const transcript = () => {
+  if (!session) return "";
+  const { state } = session;
+  return [toText(state), state.interim.trim()].filter(Boolean).join("\n");
+};
+$("copy").onclick = async () => {
+  const done = await navigator.clipboard.writeText(transcript()).then(
+    () => "Kopyalandı",
+    () => "Kopyalanamadı",
+  );
+  setText($("copy"), done);
+  setTimeout(() => setText($("copy"), "Kopyala"), 2000);
+};
 $("save").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([session ? toText(session.state) : ""], { type: "text/plain;charset=utf-8" }),
-  );
+  a.href = URL.createObjectURL(new Blob([transcript()], { type: "text/plain;charset=utf-8" }));
   a.download = `signcaption-${new Date().toISOString().slice(0, 16).replace(":", "-")}.txt`;
   a.click();
   URL.revokeObjectURL(a.href);
 };
 $("clear").onclick = () => session?.clear();
-$("window").onclick = () =>
-  void chrome.windows.create({ url: "panel.html", type: "popup", width: 900, height: 320 });
+// A separate window that can be moved and resized. The panel keeps the sound; only the text moves there and back.
+$("float").onclick = () => {
+  if (floating) {
+    floating.close();
+    return;
+  }
+  const w = window.open("floating.html", "", "popup,width=900,height=320");
+  if (!w) {
+    setText($("float"), "Açılamadı");
+    setTimeout(() => setText($("float"), "Ayrı pencere"), 2000);
+    return;
+  }
+  w.addEventListener("load", () => {
+    const footer = document.querySelector("footer")!;
+    w.document.body.append($("scroll"), $("latest"));
+    floating = w;
+    $("moved").hidden = false;
+    setText($("float"), "Panele al");
+    w.addEventListener("pagehide", () => {
+      floating = null;
+      footer.before($("scroll"), $("latest"));
+      $("moved").hidden = true;
+      setText($("float"), "Ayrı pencere");
+      render();
+    });
+    applyLook();
+    render();
+  });
+};
 // Reading back must not be interrupted by new captions pulling the view down.
 $("scroll").onscroll = () => {
   const e = $("scroll");
@@ -188,20 +246,27 @@ $("latest").onclick = () => {
 
 chrome.runtime.onMessage.addListener((m: { type: string }, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;
-  if (m.type === "status") reply({ active: active(), label: $("status").textContent });
+  // Every browser window can have its own panel. Only the one that is captioning answers.
+  if (!active()) return;
+  if (m.type === "status") reply({ active: true, label: $("status").textContent });
   if (m.type === "stop") {
     void stop().then(() => reply({ active: false, label: LABEL.idle }));
     return true;
   }
   return;
 });
-addEventListener("pagehide", () => release); // closing the captions always stops listening
+addEventListener("pagehide", () => {
+  void session?.end();
+  release();
+  floating?.close();
+}); // closing the captions always stops listening
 applyLook();
 render();
 // The popup leaves a start request here. The panel may be opening now, or may already be open.
+const { id: windowId } = await chrome.windows.getCurrent();
 async function takeRequest(): Promise<void> {
-  const r = (await chrome.storage.session.get("start"))["start"] as { tab?: string } | undefined;
-  if (!r) return;
+  const r = (await chrome.storage.session.get("start"))["start"] as StartRequest | undefined;
+  if (!r || r.windowId !== windowId) return; // meant for the panel of another browser window
   await chrome.storage.session.remove("start");
   if (session?.status === "paused") session.status = "idle";
   if (!r.tab) release();
@@ -209,5 +274,12 @@ async function takeRequest(): Promise<void> {
 }
 chrome.storage.session.onChanged.addListener((c) => {
   if (c["start"]?.newValue) void takeRequest();
+});
+// The language can be changed in the popup while captions are running.
+chrome.storage.local.onChanged.addListener((c) => {
+  const language = (c["settings"]?.newValue as Settings | undefined)?.language;
+  if (!language || language === settings.language) return;
+  settings = { ...settings, language };
+  if (session?.status === "listening") void session.end("paused").then(resume);
 });
 await takeRequest();

@@ -8,6 +8,7 @@ SignCaption is a free Chrome extension that turns speech into large, readable li
 
 - Captions from the microphone, or from a browser tab playing a meeting or video
 - Adjustable text size and colours, with a warning when contrast is too low
+- A separate caption window you can move and resize
 - Clear messages when no sound arrives or the connection drops
 - Renews itself before Chrome's five-minute recognition limit
 - Copy, download as TXT, or delete the text
@@ -25,7 +26,7 @@ It does not update itself. To update, extract the new ZIP into the same folder a
 
 ## Privacy
 
-Recognition uses Chrome's built-in speech recognition, and **Chrome sends the audio to Google**. SignCaption cannot control how Google processes it. SignCaption itself has no server, analytics or ads, and it does not record audio. Captions stay in memory until you delete them or close the panel. See the [privacy policy](extension/privacy.html), which has an English summary.
+Recognition uses Chrome's built-in speech recognition, and **Chrome sends the audio to Google**. SignCaption cannot control how Google processes it. SignCaption itself has no server, analytics or ads, and it does not record audio. Captions stay in memory until you delete them or close the panel. See the [privacy policy in Turkish](GIZLILIK.md); the copy inside the extension has an English summary.
 
 ## Limits
 

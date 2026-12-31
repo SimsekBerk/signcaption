@@ -11,7 +11,7 @@
       <div id="meter" aria-hidden="true"><i></i></div>
       <div class="row">
         <button id="toggle" class="primary">Başlat</button><button id="pause" disabled>Duraklat</button>
-        <button id="window">Ayrı pencere</button>
+        <button id="float">Ayrı pencere</button>
       </div>
     </header>
     <section id="consent" hidden>
@@ -25,6 +25,7 @@
       <p><a href="privacy.html" target="_blank">Gizlilik politikası</a></p>
       <button id="agree" class="primary">Kabul ediyorum, başlat</button> <button id="decline">Vazgeç</button>
     </section>
+    <p id="moved" hidden>Altyazı ayrı pencerede.</p>
     <!-- Only finished lines are announced. Interim text changes several times a second and would flood a screen reader or braille display. -->
     <main id="scroll" tabindex="0" aria-label="Altyazılar">
       <div id="lines" role="log" aria-live="polite"></div>

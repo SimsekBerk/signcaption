@@ -16,7 +16,7 @@ flowchart LR
 | Dosya | Görevi |
 | --- | --- |
 | `src/popup.ts` | Dil ve kaynak seçimi, başlatma |
-| `src/panel.ts` | Arayüz, onay, ses kaynağının sahibi |
+| `src/panel.ts` | Arayüz, onay, ayrı pencere, ses kaynağının sahibi |
 | `src/audio.ts` | Mikrofon ve sekme sesi, ses düzeyi |
 | `src/asr/chrome.ts` | Chrome konuşma tanımaya bağlanır |
 | `src/asr/types.ts` | Konuşma motoru arayüzü |

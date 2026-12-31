@@ -15,6 +15,7 @@ export interface Recognition {
 }
 /** Chrome cuts a session with a "network" error after 5 minutes (measured: 301 s). Renew earlier, between two phrases. */
 const RENEW_AFTER_MS = 240_000;
+const START_TIMEOUT_MS = 10_000;
 const LOCALE: Record<string, string> = { tr: "tr-TR", en: "en-US", de: "de-DE" };
 
 export function toError(code: string, message = ""): AsrError {
@@ -78,7 +79,15 @@ export class ChromeProvider implements AsrProvider {
         rec.lang = locale;
         rec.continuous = true;
         rec.interimResults = true;
-        rec.onstart = () => ok(stream);
+        const giveUp = setTimeout(() => {
+          failed = new AsrError("network", "recognition did not start");
+          rec.abort();
+          rec.onend?.();
+        }, START_TIMEOUT_MS);
+        rec.onstart = () => {
+          clearTimeout(giveUp);
+          ok(stream);
+        };
         rec.onresult = (e) => {
           quickEnds = 0;
           interim = "";
@@ -98,6 +107,8 @@ export class ChromeProvider implements AsrProvider {
           if (e.error !== "no-speech" && e.error !== "aborted") failed = toError(e.error, e.message);
         };
         rec.onend = () => {
+          clearTimeout(giveUp);
+          rec.onend = rec.onresult = rec.onerror = null;
           if (finishing) {
             finishing();
             return;
@@ -119,6 +130,7 @@ export class ChromeProvider implements AsrProvider {
         try {
           rec.start(this.#track);
         } catch (e) {
+          clearTimeout(giveUp);
           rec.onend = null;
           const err = new AsrError("provider", String(e));
           no(err);

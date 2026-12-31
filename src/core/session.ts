@@ -37,6 +37,11 @@ export class CaptionSession {
     this.#stream = null;
     this.#set(status);
     await s?.finish(); // the last words arrive after the last audio
+    if (this.state.interim.trim()) {
+      // Words Chrome never finished are still on screen, so they must also be in the copy and the download.
+      this.state = applyResult(this.state, { final: this.state.interim, interim: "", endOfSentence: true });
+      this.#onChange();
+    }
   }
   clear(): void {
     this.state = emptyCaptions();

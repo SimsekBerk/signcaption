@@ -42,7 +42,7 @@ try {
   await c.cdp("Target.createTarget", { url: `http://localhost:${web.address().port}/` });
   await sleep(1500);
   await c.ev(`(async()=>{ await chrome.storage.local.set({settings:{googleConsent:true,source:'tab'}}); const all=await chrome.tabs.query({}); const self=await chrome.tabs.getCurrent();
-    for(const t of all.filter(t=>t.id!==self.id).reverse()){ try{ const tab=await chrome.tabCapture.getMediaStreamId({targetTabId:t.id}); await chrome.storage.session.set({start:{tab}}); return }catch(e){ globalThis.err=String(e) } } throw new Error(globalThis.err) })()`);
+    for(const t of all.filter(t=>t.id!==self.id).reverse()){ try{ const tab=await chrome.tabCapture.getMediaStreamId({targetTabId:t.id}); await chrome.storage.session.set({start:{tab,windowId:self.windowId}}); return }catch(e){ globalThis.err=String(e) } } throw new Error(globalThis.err) })()`);
   const lines = "document.getElementById('lines').textContent",
     status = "document.getElementById('status').textContent";
   check(

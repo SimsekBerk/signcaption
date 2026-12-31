@@ -77,7 +77,7 @@ async function main() {
     check("stop", (await text("status")) === "Kapalı");
     await c.ev(`${$("clear")}.click()`);
     check("delete removes the transcript", (await text("lines")) === "");
-    await c.ev(`chrome.storage.session.set({start:{}})`);
+    await c.ev(`chrome.windows.getCurrent().then(w=>chrome.storage.session.set({start:{windowId:w.id}}))`);
     check(
       "the popup can start a panel that is already open",
       await c.until(`${$("status")}.textContent.includes('Dinliyor')`),

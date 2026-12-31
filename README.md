@@ -19,6 +19,7 @@ SignCaption, konuşmaları anında büyük ve okunaklı yazıya çeviren ücrets
 - **Mikrofondan altyazı:** yanınızdaki kişilerin söylediklerini yazar.
 - **Sekmeden altyazı:** tarayıcıdaki toplantı veya videonun sesini yazar. Kulaklık takılıyken de çalışır.
 - **Okunaklı görünüm:** yazı boyutunu, yazı ve zemin rengini siz seçersiniz. Renkler zor okunuyorsa uyarır.
+- **Ayrı pencere:** altyazıyı taşınabilir, boyutu değişen bir pencerede okuyun.
 - **Sessiz hata yok:** ses gelmiyorsa veya bağlantı koptuysa bunu ekranda yazar.
 - **Kesintisiz oturum:** Chrome'un 5 dakikalık bağlantı sınırından önce oturumu kendiliğinden yeniler.
 - **Metin sizde kalır:** kopyalayın, TXT olarak indirin veya silin.
@@ -59,7 +60,7 @@ Sekme sesi için simgeye, sesi çalan sekmedeyken tıklayın. Chrome bu özellik
 - Ses, siz onay verip başlatmadan gönderilmez. Duraklatınca, durdurunca veya paneli kapatınca gönderim biter.
 - Altyazı, yanınızdaki kişilerin sesini de işler. Onlara önceden haber verin.
 
-Tam metin uzantının içindedir: [gizlilik politikası](extension/privacy.html).
+Tam metin: [gizlilik politikası](GIZLILIK.md).
 
 ## Sınırlar
 
@@ -109,7 +110,7 @@ npm run build
 | --- | --- |
 | `npm test` | Birim testleri |
 | `npm run typecheck` | Tip denetimi |
-| `npm run e2e` | Gerçek Chrome'da ana akış, internetsiz durum ve sekme sesi |
+| `npm run e2e` | Gerçek Chrome'da ana akış, yan panel, internetsiz durum ve sekme sesi |
 | `npm run accuracy` | Kelime hatası ölçümü |
 | `npm run long` | 6 dakikalık kesintisiz oturum |
 | `npm run package` | Dağıtım ZIP'i |

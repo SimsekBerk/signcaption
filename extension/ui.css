@@ -134,3 +134,20 @@ a {
   gap: 6px;
   align-items: center;
 }
+[hidden] {
+  display: none !important;
+}
+#moved {
+  flex: 1;
+  padding: 12px;
+}
+.floating {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#floating-status {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+}
